@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Débrief — Normal</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:       #2D9E8F;
+  --teal-dark:  #1F7065;
+  --teal-light: #E6F5F3;
+  --teal-mid:   #B2DDD8;
+  --rose:       #E8506A;
+  --rose-light: #FDE9ED;
+  --rose-mid:   #F4AABB;
+  --white:      #FFFFFF;
+  --off:        #F4F9F8;
+  --border:     #C8E0DC;
+  --muted:      #7AADA6;
+  --ink:        #1A2E2C;
+  --ok:         #1F8C6B;
+  --ok-bg:      #E5F5EF;
+  --ok-border:  #90D4BB;
+  --nc:         #C13050;
+  --nc-bg:      #FDE9ED;
+  --nc-border:  #F0AABB;
+  --yellow:     #F7C842;
+  --radius:     12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--off);
+  font-family: 'Outfit', sans-serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
+
+/* ══ HEADER ══ */
+.header {
+  background: var(--teal);
+  padding: 18px 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.logo-n {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.logo-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--rose);
+  border-radius: 50%;
+  margin-bottom: 6px;
+}
+
+.logo-sub {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-left: 2px;
+  margin-bottom: 4px;
+}
+
+.score-pill {
+  background: var(--white);
+  color: var(--teal-dark);
+  border-radius: 10px;
+  padding: 7px 14px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.score-num {
+  font-family: 'DM Mono', monospace;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--teal-dark);
+}
+
+.score-lbl {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ══ META ══ */
+.meta {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--border);
+  padding: 12px 14px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mf {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.ml {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mi {
+  border: 1.5px solid var(--border);
+  background: var(--off);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  width: 100%;
+  -webkit-appearance: none;
+}
+
+.mi:focus {
+  border-color: var(--teal);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(45,158,143,0.12);
+}
+
+/* ══ TABS ══ */
+.tab-bar {
+  background: var(--white);
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  overflow-x: auto;
+}
+
+.tab {
+  flex: 1;
+  min-width: 80px;
+  padding: 11px 6px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  transition: all 0.15s;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.tab.active {
+  color: var(--teal-dark);
+  border-bottom-color: var(--teal);
+  background: var(--teal-light);
+}
+
+.tab-icon { display: block; font-size: 17px; margin-bottom: 3px; }
+
+/* ══ PANELS ══ */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ══ SECTION ══ */
+.section {
+  margin: 12px 12px 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+
+.sec-head:active { background: var(--teal-light); }
+.sec-icon { font-size: 18px; }
+.sec-title { font-size: 13px; font-weight: 700; flex: 1; }
+
+.sec-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--teal-dark);
+  background: var(--teal-light);
+  padding: 2px 8px;
+  border-radius: 20px;
+  border: 1px solid var(--teal-mid);
+}
+
+.sec-arrow { font-size: 10px; color: var(--muted); transition: transform 0.2s; }
+.section.closed .sec-arrow { transform: rotate(-90deg); }
+.section.closed .sec-body { display: none; }
+
+/* ══ ITEM ══ */
+.item {
+  border-bottom: 1px solid var(--border);
+  padding: 11px 14px;
+  transition: background 0.1s;
+}
+
+.item:last-child { border-bottom: none; }
+.item.st-ok { background: var(--ok-bg); }
+.item.st-nc { background: var(--nc-bg); }
+
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chk {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: var(--off);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  margin-top: 1px;
+  transition: all 0.15s;
+}
+
+.item.st-ok .chk { background: var(--ok); border-color: var(--ok); color: white; }
+.item.st-nc .chk { background: var(--nc); border-color: var(--nc); color: white; }
+
+.item-txt {
+  font-size: 13.5px;
+  line-height: 1.45;
+  font-weight: 400;
+  flex: 1;
+  cursor: pointer;
+}
+
+.item.st-ok .item-txt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--ok-border); }
+
+.btn-row {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+  margin-left: 32px;
+}
+
+.tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  letter-spacing: 0.04em;
+  transition: opacity 0.1s;
+  user-select: none;
+}
+
+.tag:active { opacity: 0.55; }
+.tag.t-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+.tag.t-nc { background: var(--nc-bg); color: var(--nc); border-color: var(--nc-border); }
+.tag.t-note { background: var(--teal-light); color: var(--teal-dark); border-color: var(--teal-mid); }
+
+.note-wrap { margin: 8px 0 0 32px; display: none; }
+.note-wrap.open { display: block; }
+
+.note-field {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  background: var(--white);
+  min-height: 60px;
+}
+
+.note-field:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(45,158,143,0.1); }
+
+/* ══ SUMMARY ══ */
+.summary-block {
+  margin: 12px 12px 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  padding: 14px;
+}
+
+.sum-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.progress-wrap {
+  height: 8px;
+  background: var(--teal-light);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.4s ease, background-color 0.3s;
+  background: var(--teal);
+}
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sum-frac {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.badge.b-top { background: var(--ok-bg); color: var(--ok); }
+.badge.b-mid { background: #FEF6DC; color: #9A7000; }
+.badge.b-low { background: var(--nc-bg); color: var(--nc); }
+
+/* ══ NOTE GLOBALE ══ */
+.global-note-block {
+  margin: 12px 12px 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  padding: 14px;
+}
+
+.gn-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.gn-field {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  resize: none;
+  outline: none;
+  background: var(--off);
+  min-height: 68px;
+}
+
+.gn-field:focus { border-color: var(--teal); background: var(--white); }
+
+/* ══ COACHING FORM ══ */
+.coaching-block {
+  margin: 12px 12px 0;
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.coaching-head {
+  background: var(--teal);
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coaching-head-icon { font-size: 18px; }
+.coaching-head-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  flex: 1;
+}
+
+.coaching-head-badge {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.06em;
+}
+
+.c-body { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+
+.c-field { display: flex; flex-direction: column; gap: 6px; }
+
+.c-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.c-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: -3px;
+}
+
+.c-input {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  background: var(--off);
+  width: 100%;
+  resize: none;
+  min-height: 64px;
+}
+
+.c-input:focus { border-color: var(--teal); background: var(--white); box-shadow: 0 0 0 3px rgba(45,158,143,0.1); }
+
+.c-input.single { min-height: unset; resize: none; }
+
+/* TÂCHE SELECT */
+.tache-select {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  background: var(--off);
+  width: 100%;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237AADA6' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+.tache-select:focus { border-color: var(--teal); background-color: var(--white); }
+
+/* SATISFACTION SLIDER */
+.sat-wrap { display: flex; flex-direction: column; gap: 8px; }
+
+.sat-grid {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+  gap: 3px;
+}
+
+.sat-btn {
+  aspect-ratio: 1;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--off);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.sat-btn:active { transform: scale(0.9); }
+.sat-btn.sel { background: var(--teal); border-color: var(--teal-dark); color: white; }
+
+.sat-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* STARS */
+.stars-wrap {
+  display: flex;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.star {
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  -webkit-tap-highlight-color: transparent;
+  color: var(--border);
+  user-select: none;
+}
+
+.star.lit { color: var(--yellow); }
+.star:active { transform: scale(0.85); }
+
+/* DIVIDER */
+.c-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 -14px;
+}
+
+/* ══ BOTTOM BAR ══ */
+.bottom-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--teal-dark);
+  padding: 10px 12px 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  flex: 1;
+  padding: 13px;
+  border-radius: 9px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: opacity 0.15s, transform 0.1s;
+}
+
+.btn:active { opacity: 0.75; transform: scale(0.97); }
+.btn-p { background: var(--rose); color: var(--white); }
+.btn-s { background: rgba(255,255,255,0.1); color: var(--white); border: 1.5px solid rgba(255,255,255,0.2); }
+
+/* ══ TOAST ══ */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  background: var(--ink);
+  color: var(--white);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 999;
+  transition: all 0.25s;
+  white-space: nowrap;
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ══ MODAL BILAN ══ */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,46,44,0.6);
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: block; }
+
+.modal {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  border-radius: 22px 22px 0 0;
+  z-index: 201;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.38s cubic-bezier(0.32,0.72,0,1);
+  box-shadow: 0 -6px 32px rgba(0,0,0,0.18);
+}
+.modal.open { transform: translateY(0); }
+
+.modal-drag {
+  width: 36px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 10px auto 0;
+  flex-shrink: 0;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px 10px;
+  border-bottom: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+.modal-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+.modal-close {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--off);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* BILAN VISUEL */
+.bilan-card {
+  background: var(--off);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+
+.bilan-top {
+  background: var(--teal);
+  padding: 14px 16px;
+  color: white;
+}
+.bilan-top-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+.bilan-identite { font-size: 13px; line-height: 1.8; }
+.bilan-identite strong { font-weight: 700; }
+
+.bilan-score-block {
+  padding: 12px 16px;
+  border-bottom: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bilan-score-num {
+  font-size: 28px;
+  font-weight: 800;
+  font-family: 'DM Mono', monospace;
+  color: var(--ink);
+  line-height: 1;
+}
+.bilan-score-right { flex: 1; }
+.bilan-score-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bilan-score-mention {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.bilan-score-bar-wrap {
+  height: 6px;
+  background: var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.bilan-score-bar {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.bilan-section {
+  padding: 12px 16px;
+  border-bottom: 1.5px solid var(--border);
+}
+.bilan-section:last-child { border-bottom: none; }
+
+.bilan-sec-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.bilan-sec-score {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  background: var(--light);
+  color: var(--ink);
+  padding: 1px 7px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-left: auto;
+}
+
+.bilan-group { margin-bottom: 8px; }
+.bilan-group:last-child { margin-bottom: 0; }
+
+.bilan-group-label {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bilan-items { display: flex; flex-direction: column; gap: 3px; }
+.bilan-item {
+  font-size: 12px;
+  color: var(--ink);
+  padding: 4px 0 4px 10px;
+  border-left: 2.5px solid var(--border);
+  line-height: 1.35;
+}
+.bilan-item.ok { border-color: var(--ok); color: var(--ok); }
+.bilan-item.nc { border-color: var(--nc); color: var(--nc); }
+.bilan-item.none { border-color: var(--border); color: var(--muted); font-style: italic; }
+
+.bilan-note-block {
+  padding: 12px 16px;
+  border-top: 1.5px solid var(--border);
+}
+.bilan-note-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.bilan-note-text {
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* coaching section dans bilan */
+.bilan-coaching {
+  padding: 12px 16px;
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.bilan-coaching-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bilan-coaching-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bilan-coaching-val {
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.bilan-stars { color: var(--yellow); font-size: 16px; letter-spacing: 1px; }
+
+.modal-footer {
+  padding: 12px 16px 26px;
+  border-top: 1.5px solid var(--border);
+  flex-shrink: 0;
+}
+.share-btn-full {
+  width: 100%;
+  padding: 15px;
+  background: var(--rose);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 0.15s, transform 0.1s;
+}
+.share-btn-full:active { opacity: 0.8; transform: scale(0.98); }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo">
+    <div class="logo-n">normal</div>
+    <div class="logo-dot"></div>
+    <div class="logo-sub">Débrief</div>
+  </div>
+  <div class="score-pill">
+    <div class="score-num" id="score-global">—</div>
+    <div class="score-lbl">Score</div>
+  </div>
+</div>
+
+<!-- META -->
+<div class="meta">
+  <div class="mf" style="min-width:130px">
+    <label class="ml">Vendeur·se 1</label>
+    <input class="mi" type="text" id="meta-name1" placeholder="Prénom" />
+  </div>
+  <div class="mf" style="min-width:130px">
+    <label class="ml">Vendeur·se 2</label>
+    <input class="mi" type="text" id="meta-name2" placeholder="Prénom (optionnel)" />
+  </div>
+  <div class="mf" style="min-width:100px">
+    <label class="ml">Date</label>
+    <input class="mi" type="date" id="meta-date" />
+  </div>
+  <div class="mf" style="min-width:90px">
+    <label class="ml">Créneau</label>
+    <input class="mi" type="text" id="meta-slot" placeholder="10h–14h" />
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tab-bar">
+  <div class="tab active" id="tab-surface" onclick="switchTab('surface')">
+    <span class="tab-icon">🏪</span>Surface
+  </div>
+  <div class="tab" id="tab-back" onclick="switchTab('back')">
+    <span class="tab-icon">📦</span>Back office
+  </div>
+  <div class="tab" id="tab-coaching" onclick="switchTab('coaching')">
+    <span class="tab-icon">💬</span>Débrief tâche
+  </div>
+</div>
+
+<!-- ══ PANEL SURFACE ══ -->
+<div class="panel active" id="panel-surface">
+  <div id="sections-surface"></div>
+  <div class="summary-block">
+    <div class="sum-title">Récap surface de vente</div>
+    <div class="progress-wrap"><div class="progress-fill" id="fill-surface" style="width:0%"></div></div>
+    <div class="sum-row">
+      <span class="sum-frac" id="frac-surface">0/0</span>
+      <span class="badge" id="badge-surface">–</span>
+    </div>
+  </div>
+  <div class="global-note-block">
+    <div class="gn-label">Commentaire surface de vente</div>
+    <textarea class="gn-field" id="note-surface" placeholder="Points forts, axes à travailler…"></textarea>
+  </div>
+</div>
+
+<!-- ══ PANEL BACK ══ -->
+<div class="panel" id="panel-back">
+  <div id="sections-back"></div>
+  <div class="summary-block">
+    <div class="sum-title">Récap back office</div>
+    <div class="progress-wrap"><div class="progress-fill" id="fill-back" style="width:0%"></div></div>
+    <div class="sum-row">
+      <span class="sum-frac" id="frac-back">0/0</span>
+      <span class="badge" id="badge-back">–</span>
+    </div>
+  </div>
+  <div class="global-note-block">
+    <div class="gn-label">Commentaire back office</div>
+    <textarea class="gn-field" id="note-back" placeholder="Points forts, axes à travailler…"></textarea>
+  </div>
+</div>
+
+<!-- ══ PANEL COACHING ══ -->
+<div class="panel" id="panel-coaching">
+
+  <!-- Identification tâche -->
+  <div class="coaching-block">
+    <div class="coaching-head">
+      <span class="coaching-head-icon">🎯</span>
+      <span class="coaching-head-title">Identification</span>
+      <span class="coaching-head-badge">Tâche</span>
+    </div>
+    <div class="c-body">
+      <div class="c-field">
+        <label class="c-label">Tâche observée</label>
+        <select class="tache-select" id="c-tache">
+          <option value="">Sélectionner…</option>
+          <option>Réalisation podium</option>
+          <option>Réalisation slat</option>
+          <option>Mise à jour mural</option>
+          <option>Encaissement</option>
+          <option>Réception</option>
+          <option>Planning (ASM)</option>
+          <option>Entretiens recrutement (ASM)</option>
+          <option>Entretien mensuel (ASM)</option>
+          <option>Coaching minute (ASM)</option>
+          <option>Ouverture caisses</option>
+          <option>Fermeture caisses</option>
+          <option>Nettoyage magasin</option>
+          <option>Facing</option>
+          <option>Reappro podium / mural</option>
+          <option>Rangement</option>
+          <option>Mise à jour prix</option>
+          <option>Autre</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto-évaluation collaborateur -->
+  <div class="coaching-block">
+    <div class="coaching-head">
+      <span class="coaching-head-icon">🪞</span>
+      <span class="coaching-head-title">Auto-évaluation collaborateur</span>
+      <span class="coaching-head-badge">Il parle</span>
+    </div>
+    <div class="c-body">
+
+      <div class="c-field">
+        <label class="c-label">Es-tu satisfait de ce que tu as réalisé ?</label>
+        <div class="sat-wrap">
+          <div class="sat-grid" id="sat-grid"></div>
+          <div class="sat-labels">
+            <span>Certainement pas</span>
+            <span>Incontestablement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-divider"></div>
+
+      <div class="c-field">
+        <label class="c-label">Qu'as-tu réussi ici ?</label>
+        <span class="c-sub">Il y a forcément du positif 🙂</span>
+        <textarea class="c-input" id="c-reussi" placeholder="Ce qui a bien marché…" rows="3"></textarea>
+      </div>
+
+      <div class="c-divider"></div>
+
+      <div class="c-field">
+        <label class="c-label">Qu'est-ce qui aurait pu être amélioré ?</label>
+        <span class="c-sub">Que ferais-tu différemment si tu devais le refaire ? (laisse sa créativité s'exprimer, tout est possible !)</span>
+        <textarea class="c-input" id="c-amelio" placeholder="Pistes d'amélioration…" rows="3"></textarea>
+      </div>
+
+      <div class="c-divider"></div>
+
+      <div class="c-field">
+        <label class="c-label">Des outils ou ressources auraient-ils pu t'aider ?</label>
+        <span class="c-sub">De quoi aurais-tu besoin pour faire encore mieux ? (Écoute ton collaborateur)</span>
+        <textarea class="c-input" id="c-outils" placeholder="Outils, ressources, formation…" rows="2"></textarea>
+      </div>
+
+      <div class="c-divider"></div>
+
+      <div class="c-field">
+        <label class="c-label">Quel engagement vas-tu prendre pour faire encore mieux ?</label>
+        <span class="c-sub">Ou au moins aussi bien la prochaine fois (il prend ses responsabilités)</span>
+        <textarea class="c-input" id="c-engage" placeholder="Je m'engage à…" rows="2"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Évaluation SM / ASM -->
+  <div class="coaching-block">
+    <div class="coaching-head">
+      <span class="coaching-head-icon">⭐</span>
+      <span class="coaching-head-title">Évaluation SM / ASM</span>
+      <span class="coaching-head-badge">Tu évalues</span>
+    </div>
+    <div class="c-body">
+
+      <div class="c-field">
+        <label class="c-label">Accord SM/ASM avec l'auto-évaluation du collaborateur</label>
+        <div class="stars-wrap" id="stars-wrap">
+          <span class="star" onclick="setStar(1)">★</span>
+          <span class="star" onclick="setStar(2)">★</span>
+          <span class="star" onclick="setStar(3)">★</span>
+          <span class="star" onclick="setStar(4)">★</span>
+          <span class="star" onclick="setStar(5)">★</span>
+        </div>
+      </div>
+
+      <div class="c-divider"></div>
+
+      <div class="c-field">
+        <label class="c-label">Commentaire du SM/ASM</label>
+        <textarea class="c-input" id="c-comment" placeholder="Ton feedback, tes observations…" rows="3"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="height:12px"></div>
+</div>
+
+<!-- BOTTOM -->
+<div class="bottom-bar">
+  <button class="btn btn-s" onclick="resetAll()">Réinitialiser</button>
+  <button class="btn btn-p" onclick="showBilan()">📋 Voir le bilan</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- MODAL BILAN VISUEL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeBilan()"></div>
+<div class="modal" id="modal-bilan">
+  <div class="modal-drag"></div>
+  <div class="modal-header">
+    <div class="modal-title">Bilan débrief</div>
+    <button class="modal-close" onclick="closeBilan()">✕</button>
+  </div>
+  <div class="modal-body" id="modal-body-content">
+    <!-- généré par JS -->
+  </div>
+  <div class="modal-footer">
+    <button class="share-btn-full" onclick="partager()">
+      <span>↑</span> Partager
+    </button>
+  </div>
+</div>
+
+<script>
+/* ═══════════ DATA ═══════════ */
+const SURFACE = [
+  { id:"accueil", icon:"👋", title:"Accueil & Contact client", items:[
+    "Bonjour chaleureux avec sourire dès l'entrée du client",
+    "Contact visuel établi, disponibilité signifiée",
+    "Le client est guidé vers le produit recherché",
+    "Ton et posture adaptés tout au long de l'échange"
+  ]},
+  { id:"reception", icon:"🗂️", title:"Réception / Espace de travail", items:[
+    "L'espace de travail est propre et accessible pour le client",
+    "Pas de cartons traînant en surface de vente",
+    "Pas de sacs plastiques ou emballages visibles",
+    "Matériel de réception rangé et dégagé"
+  ]},
+  { id:"prix", icon:"🏷️", title:"Prix & Étiquetage", items:[
+    "Tous les produits ont un prix affiché",
+    "Les prix sont installés dans des porte-prix (pas collés, pas volants)",
+    "Lisibilité correcte — face client, non retourné"
+  ]},
+  { id:"proprete", icon:"🧹", title:"Propreté des zones croisées", items:[
+    "Zones « sales » croisées nettoyées (savon qui coule, traces au sol…)",
+    "Sol propre dans le périmètre de travail",
+    "Linéaires sans traces ou poussière visible",
+    "La caisse est vide de cartons, matériel merch, papiers… et propre"
+  ]},
+  { id:"facing", icon:"🛒", title:"Facings & Présentation produits", items:[
+    "Facing podium OK — présentation soignée, produits alignés",
+    "Facing étagères OK — produits face client, pas de rupture visible",
+    "Zone make-up : testeurs propres, présentation nette",
+    "Pas de produits mal placés ou hors zone",
+    "Shopping inversé géré (articles ramassés et rerangés)"
+  ]},
+  { id:"commu", icon:"🗒️", title:"Communication équipe", items:[
+    "Tableau mis à jour avec les restes à faire pour l'équipe suivante",
+    "Informations utiles transmises (ruptures, retours, anomalies…)"
+  ]}
+];
+
+const BACK = [
+  { id:"pause", icon:"☕", title:"Salle de pause", items:[
+    "Salle de pause propre — table, plan de travail, sol",
+    "Vaisselle lavée et rangée",
+    "Poubelle vidée ou non débordante"
+  ]},
+  { id:"wc", icon:"🚻", title:"WC", items:[
+    "WC propres — cuvette, lavabo, sol",
+    "Papier, savon et essuie-mains disponibles"
+  ]},
+  { id:"couloir", icon:"📐", title:"Couloir & Circulation", items:[
+    "Couloir dégagé, pas d'obstruction",
+    "Sorties de secours accessibles et non encombrées"
+  ]},
+  { id:"cartons", icon:"📦", title:"Gestion des cartons", items:[
+    "Pas de cartons vides au sol",
+    "Pas de cartons vides empilés sur les chariots",
+    "Chariots vides prêts pour la réception du lendemain"
+  ]}
+];
+
+/* ═══════════ STATE ═══════════ */
+const st = {}, notes = {};
+let starVal = 0, satVal = null;
+
+function initState(data) {
+  data.forEach(sec => sec.items.forEach((_, i) => {
+    const id = sec.id + '_' + i;
+    if (st[id] === undefined) { st[id] = null; notes[id] = ''; }
+  }));
+}
+
+/* ═══════════ RENDER ═══════════ */
+function renderSections(data, cid) {
+  const c = document.getElementById(cid);
+  c.innerHTML = '';
+  data.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'section';
+    div.id = 'sec-' + sec.id;
+    const ok = sec.items.filter((_, i) => st[sec.id + '_' + i] === 'ok').length;
+    div.innerHTML = `
+      <div class="sec-head" onclick="toggleSec('${sec.id}')">
+        <span class="sec-icon">${sec.icon}</span>
+        <span class="sec-title">${sec.title}</span>
+        <span class="sec-count" id="cnt-${sec.id}">${ok}/${sec.items.length}</span>
+        <span class="sec-arrow">▼</span>
+      </div>
+      <div class="sec-body" id="body-${sec.id}">
+        ${sec.items.map((t, i) => renderItem(sec.id, i, t)).join('')}
+      </div>`;
+    c.appendChild(div);
+  });
+}
+
+function renderItem(secId, idx, txt) {
+  const id = secId + '_' + idx;
+  const s = st[id];
+  const cls = s === 'ok' ? 'st-ok' : s === 'nc' ? 'st-nc' : '';
+  const chk = s === 'ok' ? '✓' : s === 'nc' ? '✕' : '';
+  const noteOpen = (s === 'nc' || notes[id]?.trim()) ? 'open' : '';
+  return `<div class="item ${cls}" id="item-${id}">
+    <div class="item-row">
+      <div class="chk" onclick="cycle('${id}')">${chk}</div>
+      <div class="item-txt" onclick="cycle('${id}')">${txt}</div>
+    </div>
+    <div class="btn-row">
+      <span class="tag t-ok" onclick="setS('${id}','ok')">✓ OK</span>
+      <span class="tag t-nc" onclick="setS('${id}','nc')">✕ NC</span>
+      <span class="tag t-note" onclick="toggleNote('${id}')">📝 Note</span>
+    </div>
+    <div class="note-wrap ${noteOpen}" id="nw-${id}">
+      <textarea class="note-field" id="n-${id}" placeholder="Détail…" oninput="saveNote('${id}',this.value)">${notes[id]||''}</textarea>
+    </div>
+  </div>`;
+}
+
+function cycle(id) {
+  const cur = st[id]; st[id] = cur===null?'ok':cur==='ok'?'nc':null;
+  refreshItem(id);
+}
+
+function setS(id, val) {
+  st[id] = st[id]===val ? null : val;
+  refreshItem(id);
+}
+
+function refreshItem(id) {
+  const el = document.getElementById('item-'+id); if (!el) return;
+  const s = st[id];
+  el.className = 'item '+(s==='ok'?'st-ok':s==='nc'?'st-nc':'');
+  el.querySelector('.chk').textContent = s==='ok'?'✓':s==='nc'?'✕':'';
+  if (s==='nc') document.getElementById('nw-'+id)?.classList.add('open');
+  const secId = id.split('_').slice(0,-1).join('_');
+  const sec = [...SURFACE,...BACK].find(s=>s.id===secId);
+  if (sec) {
+    const ok = sec.items.filter((_,i)=>st[sec.id+'_'+i]==='ok').length;
+    const cnt = document.getElementById('cnt-'+secId);
+    if (cnt) cnt.textContent = ok+'/'+sec.items.length;
+  }
+  updateScores();
+}
+
+function toggleNote(id) {
+  const nw = document.getElementById('nw-'+id);
+  nw.classList.toggle('open');
+  if (nw.classList.contains('open')) document.getElementById('n-'+id)?.focus();
+}
+
+function saveNote(id, val) { notes[id] = val; }
+function toggleSec(id) { document.getElementById('sec-'+id)?.classList.toggle('closed'); }
+
+/* ═══════════ SCORES ═══════════ */
+function getIds(data) { return data.flatMap(sec=>sec.items.map((_,i)=>sec.id+'_'+i)); }
+
+function updateScores() {
+  const ids = getIds([...SURFACE,...BACK]);
+  const ok = ids.filter(id=>st[id]==='ok').length;
+  const rated = ids.filter(id=>st[id]!==null).length;
+  const pct = rated>0 ? Math.round((ok/rated)*100) : 0;
+  document.getElementById('score-global').textContent = rated>0 ? pct+'%' : '—';
+  updatePanel(SURFACE,'surface');
+  updatePanel(BACK,'back');
+}
+
+function updatePanel(data, key) {
+  const ids = getIds(data);
+  const ok = ids.filter(id=>st[id]==='ok').length;
+  const rated = ids.filter(id=>st[id]!==null).length;
+  const pct = rated>0 ? Math.round((ok/rated)*100) : 0;
+  const fill = document.getElementById('fill-'+key);
+  const frac = document.getElementById('frac-'+key);
+  const badge = document.getElementById('badge-'+key);
+  fill.style.width = pct+'%';
+  fill.style.backgroundColor = pct>=80?'var(--ok)':pct>=55?'#D4A010':'var(--nc)';
+  frac.textContent = ok+'/'+rated+' évalués';
+  if (!rated) { fill.style.width='0%'; frac.textContent='0 évalué'; badge.textContent='–'; badge.className='badge'; return; }
+  if (pct>=85) { badge.textContent='⭐ Excellent'; badge.className='badge b-top'; }
+  else if (pct>=65) { badge.textContent='👍 Satisfaisant'; badge.className='badge b-mid'; }
+  else { badge.textContent='⚠️ À améliorer'; badge.className='badge b-low'; }
+}
+
+/* ═══════════ SAT GRID ═══════════ */
+function renderSat() {
+  const g = document.getElementById('sat-grid');
+  g.innerHTML = '';
+  for (let i=0;i<=10;i++) {
+    const b = document.createElement('div');
+    b.className = 'sat-btn'+(satVal===i?' sel':'');
+    b.textContent = i;
+    b.onclick = ()=>{ satVal = satVal===i?null:i; renderSat(); };
+    g.appendChild(b);
+  }
+}
+
+/* ═══════════ STARS ═══════════ */
+function setStar(n) {
+  starVal = starVal===n?0:n;
+  renderStars();
+}
+
+function renderStars() {
+  document.querySelectorAll('.star').forEach((s,i)=>{
+    s.classList.toggle('lit', i<starVal);
+  });
+}
+
+/* ═══════════ TABS ═══════════ */
+function switchTab(key) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+key).classList.add('active');
+  document.getElementById('panel-'+key).classList.add('active');
+}
+
+/* ═══════════ EXPORT ═══════════ */
+function exportDebrief() {
+  const n1 = document.getElementById('meta-name1').value||'(non renseigné)';
+  const n2 = document.getElementById('meta-name2').value;
+  const date = document.getElementById('meta-date').value||'(non renseigné)';
+  const slot = document.getElementById('meta-slot').value;
+  const noteSurface = document.getElementById('note-surface').value.trim();
+  const noteBack = document.getElementById('note-back').value.trim();
+
+  const allIds = getIds([...SURFACE,...BACK]);
+  const okTotal = allIds.filter(id=>st[id]==='ok').length;
+  const ratedTotal = allIds.filter(id=>st[id]!==null).length;
+  const pct = ratedTotal>0 ? Math.round((okTotal/ratedTotal)*100) : 0;
+
+  let L = [];
+  L.push('DÉBRIEF — normal.');
+  L.push('═'.repeat(34));
+  L.push(`Vendeur·se  : ${n1}${n2?' & '+n2:''}`);
+  L.push(`Date        : ${date}${slot?' | '+slot:''}`);
+  L.push(`Score global: ${pct}% (${okTotal}/${ratedTotal} évalués)`);
+  L.push('');
+
+  const printSec = (data, title) => {
+    L.push('┌─ '+title.toUpperCase()+' ─');
+    data.forEach(sec=>{
+      const ok = sec.items.filter((_,i)=>st[sec.id+'_'+i]==='ok').length;
+      L.push(`  ${sec.icon} ${sec.title} — ${ok}/${sec.items.length}`);
+      sec.items.forEach((txt,i)=>{
+        const id=sec.id+'_'+i; const s=st[id];
+        L.push(`    ${s==='ok'?'✓':s==='nc'?'✕':'○'} ${txt}`);
+        if (notes[id]?.trim()) L.push(`       → ${notes[id].trim()}`);
+      });
+    });
+    L.push('');
+  };
+
+  printSec(SURFACE,'Surface de vente');
+  if (noteSurface) L.push('Note surface : '+noteSurface+'\n');
+  printSec(BACK,'Back office');
+  if (noteBack) L.push('Note back : '+noteBack+'\n');
+
+  // COACHING
+  const tache = document.getElementById('c-tache').value;
+  const reussi = document.getElementById('c-reussi').value.trim();
+  const amelio = document.getElementById('c-amelio').value.trim();
+  const outils = document.getElementById('c-outils').value.trim();
+  const engage = document.getElementById('c-engage').value.trim();
+  const comment = document.getElementById('c-comment').value.trim();
+
+  if (tache||reussi||amelio||outils||engage||comment||starVal||satVal!==null) {
+    L.push('┌─ DÉBRIEF TÂCHE ─');
+    if (tache) L.push(`  Tâche : ${tache}`);
+    if (satVal!==null) L.push(`  Satisfaction auto : ${satVal}/10`);
+    if (reussi) L.push(`  Ce qui a marché : ${reussi}`);
+    if (amelio) L.push(`  À améliorer : ${amelio}`);
+    if (outils) L.push(`  Outils/ressources : ${outils}`);
+    if (engage) L.push(`  Engagement : ${engage}`);
+    if (starVal) L.push(`  Accord SM/ASM : ${'★'.repeat(starVal)}${'☆'.repeat(5-starVal)} (${starVal}/5)`);
+    if (comment) L.push(`  Commentaire SM/ASM : ${comment}`);
+  }
+
+  return L.join('\n');
+}
+
+/* ═══════════ BILAN VISUEL ═══════════ */
+function showBilan() {
+  renderBilanVisuel();
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('modal-bilan').classList.add('open');
+}
+
+function closeBilan() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.getElementById('modal-bilan').classList.remove('open');
+}
+
+function renderBilanVisuel() {
+  const n1 = document.getElementById('meta-name1').value || '—';
+  const n2 = document.getElementById('meta-name2').value;
+  const date = document.getElementById('meta-date').value;
+  const slot = document.getElementById('meta-slot').value;
+  const noteSurface = document.getElementById('note-surface').value.trim();
+  const noteBack = document.getElementById('note-back').value.trim();
+
+  // date formatée
+  let dateStr = '—';
+  if (date) {
+    const d = new Date(date + 'T00:00:00');
+    dateStr = d.toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  }
+  if (slot) dateStr += ' · ' + slot;
+
+  const allIds = getIds([...SURFACE,...BACK]);
+  const okTotal = allIds.filter(id=>st[id]==='ok').length;
+  const ratedTotal = allIds.filter(id=>st[id]!==null).length;
+  const pct = ratedTotal>0 ? Math.round((okTotal/ratedTotal)*100) : 0;
+  const mentionTxt = pct>=85?'⭐ Excellent':pct>=65?'👍 Satisfaisant':pct>=45?'⚠️ À améliorer':'🔴 Insuffisant';
+  const scoreColor = pct>=80?'var(--ok)':pct>=55?'#D4A010':'var(--nc)';
+
+  const buildSections = (data) => {
+    return data.map(sec => {
+      const okItems = sec.items.filter((_,i) => st[sec.id+'_'+i]==='ok');
+      const ncItems = sec.items.filter((_,i) => st[sec.id+'_'+i]==='nc');
+      const pendItems = sec.items.filter((_,i) => st[sec.id+'_'+i]===null);
+      const okCount = okItems.length;
+      const ratedCount = okItems.length + ncItems.length;
+
+      let groups = '';
+      if (okItems.length) {
+        groups += `<div class="bilan-group">
+          <div class="bilan-group-label"><span>✅</span> Points OK</div>
+          <div class="bilan-items">${okItems.map(t=>`<div class="bilan-item ok">• ${t}</div>`).join('')}</div>
+        </div>`;
+      }
+      if (ncItems.length) {
+        groups += `<div class="bilan-group">
+          <div class="bilan-group-label"><span>❌</span> À travailler</div>
+          <div class="bilan-items">${ncItems.map(t=>`<div class="bilan-item nc">• ${t}</div>`).join('')}</div>
+        </div>`;
+      }
+      if (pendItems.length) {
+        groups += `<div class="bilan-group">
+          <div class="bilan-group-label"><span>⬜</span> Non évalué</div>
+          <div class="bilan-items">${pendItems.map(t=>`<div class="bilan-item none">• ${t}</div>`).join('')}</div>
+        </div>`;
+      }
+
+      return `<div class="bilan-section">
+        <div class="bilan-sec-title">
+          ${sec.icon} ${sec.title}
+          <span class="bilan-sec-score">${ratedCount>0 ? okCount+"/"+ratedCount+" éval." : "Non évalué"}</span>
+        </div>
+        ${groups}
+      </div>`;
+    }).join('');
+  };
+
+  // Coaching
+  const tache = document.getElementById('c-tache').value;
+  const reussi = document.getElementById('c-reussi').value.trim();
+  const amelio = document.getElementById('c-amelio').value.trim();
+  const outils = document.getElementById('c-outils').value.trim();
+  const engage = document.getElementById('c-engage').value.trim();
+  const comment = document.getElementById('c-comment').value.trim();
+  const hasCoaching = tache||reussi||amelio||outils||engage||comment||starVal||satVal!==null;
+
+  let coachingHTML = '';
+  if (hasCoaching) {
+    const rows = [
+      tache ? {l:'Tâche observée', v: tache} : null,
+      satVal!==null ? {l:'Auto-satisfaction', v: satVal+'/10'} : null,
+      reussi ? {l:'Ce qui a marché', v: reussi} : null,
+      amelio ? {l:'À améliorer', v: amelio} : null,
+      outils ? {l:'Outils/ressources', v: outils} : null,
+      engage ? {l:'Engagement', v: engage} : null,
+      starVal ? {l:'Accord SM/ASM', v: '<span class="bilan-stars">'+'★'.repeat(starVal)+'</span><span style="color:var(--border)">'+'★'.repeat(5-starVal)+'</span> '+starVal+'/5'} : null,
+      comment ? {l:'Commentaire SM/ASM', v: comment} : null,
+    ].filter(Boolean);
+
+    coachingHTML = `<div class="bilan-coaching">
+      <div class="bilan-sec-title">💬 Débrief tâche</div>
+      ${rows.map(r=>`<div class="bilan-coaching-row">
+        <div class="bilan-coaching-label">${r.l}</div>
+        <div class="bilan-coaching-val">${r.v}</div>
+      </div>`).join('')}
+    </div>`;
+  }
+
+  let notesHTML = '';
+  if (noteSurface) notesHTML += `<div class="bilan-note-block"><div class="bilan-note-label">🏪 Note surface</div><div class="bilan-note-text">${noteSurface}</div></div>`;
+  if (noteBack) notesHTML += `<div class="bilan-note-block"><div class="bilan-note-label">📦 Note back office</div><div class="bilan-note-text">${noteBack}</div></div>`;
+
+  const html = `<div class="bilan-card">
+    <div class="bilan-top">
+      <div class="bilan-top-title">normal. — Débrief vendeur</div>
+      <div class="bilan-identite">
+        👤 <strong>${n1}${n2?' & '+n2:''}</strong><br>
+        📅 ${dateStr}
+      </div>
+    </div>
+    <div class="bilan-score-block">
+      <div class="bilan-score-num" style="color:${scoreColor}">${ratedTotal>0?pct+'%':'—'}</div>
+      <div class="bilan-score-right">
+        <div class="bilan-score-label">Score global</div>
+        <div class="bilan-score-mention" style="color:${scoreColor}">${ratedTotal>0?mentionTxt:"Aucun item évalué"}</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:1px">${ratedTotal} item${ratedTotal>1?"s":""} évalué${ratedTotal>1?"s":""} sur ${allIds.length}</div>
+        <div class="bilan-score-bar-wrap">
+          <div class="bilan-score-bar" style="width:${pct}%;background:${scoreColor}"></div>
+        </div>
+      </div>
+    </div>
+    ${buildSections(SURFACE)}
+    ${buildSections(BACK)}
+    ${notesHTML}
+    ${coachingHTML}
+  </div>`;
+
+  document.getElementById('modal-body-content').innerHTML = html;
+}
+
+/* ═══════════ PARTAGER ═══════════ */
+function partager() {
+  const text = exportDebrief();
+  const n1 = document.getElementById('meta-name1').value || 'Débrief';
+  if (navigator.share) {
+    navigator.share({ title: 'Débrief normal. — ' + n1, text: text })
+      .catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text)
+      .then(() => toast('✓ Bilan copié dans le presse-papier'))
+      .catch(() => toast('⚠️ Copie manuelle nécessaire'));
+  }
+}
+
+/* ═══════════ RESET ═══════════ */
+function resetAll() {
+  if (!confirm('Réinitialiser tout le débrief ?')) return;
+  Object.keys(st).forEach(k=>{st[k]=null; notes[k]='';});
+  starVal=0; satVal=null;
+  ['meta-name1','meta-name2','meta-slot','note-surface','note-back',
+   'c-reussi','c-amelio','c-outils','c-engage','c-comment'].forEach(id=>{
+    const el = document.getElementById(id); if (el) el.value='';
+  });
+  document.getElementById('c-tache').value='';
+  init();
+  toast('🔄 Réinitialisé');
+}
+
+/* ═══════════ TOAST ═══════════ */
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2800);
+}
+
+/* ═══════════ INIT ═══════════ */
+function init() {
+  initState(SURFACE); initState(BACK);
+  renderSections(SURFACE,'sections-surface');
+  renderSections(BACK,'sections-back');
+  renderSat(); renderStars();
+  updateScores();
+}
+
+document.getElementById('meta-date').value = new Date().toISOString().split('T')[0];
+init();
+</script>
+</body>
+</html>
